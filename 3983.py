@@ -59,6 +59,7 @@ class Solution:
         no_replace = one_replace = 0
         
         for c in t:
+            # 這邊是要盡可能地把紀錄的子序列長度加長，所以取 max 盡力拉長
             one_replace = max(
                 no_replace + 1,
                 one_replace + 1 if one_replace < n and c == s[one_replace] else one_replace
