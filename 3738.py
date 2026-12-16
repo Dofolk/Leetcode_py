@@ -8,6 +8,9 @@
 # 判斷能否修改下降處的其中一個元素，合併前後兩段
 # 若無法合併則從前一格重新計算，最後比較尾段並回傳最大值
 # 每個步驟詳細解釋於下面的註解
+# 另一種想法比較簡單，先把每個位置的左右最長的遞增區間長度算出來
+# 然後每個位置再去看需不需要使用修改的機會，要改就把左右兩邊給串再一起就好
+# 修改的時候只要注意左邊的尾端跟右邊的起頭大小比較就行，確認能不能換當下位置的質就可以了
 
 # Method - 
 class Solution:
@@ -48,3 +51,27 @@ class Solution:
             return n
         
         return max(best, n - window_start)
+
+
+# Method 2
+class Solution:
+    def longestSubarray(self, nums: List[int]) -> int:
+        n = len(nums)
+        left, right = [1] * n, [1] * n
+
+        for idx in range(1, n):
+            if nums[idx] >= nums[idx - 1]:
+                left[idx] = left[idx - 1] + 1
+        for idx in range(n - 2, -1, -1):
+            if nums[idx + 1] >= nums[idx]:
+                right[idx] = right[idx + 1] + 1
+        
+        ans = max(left) + 1
+        if ans >= n:
+            return n
+        
+        for idx in range(1, n - 1):
+            if nums[idx - 1] <= nums[idx + 1]:
+                ans = max(ans, left[idx - 1] + right[idx + 1] + 1)
+        
+        return ans
